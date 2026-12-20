@@ -16,16 +16,17 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+# Set these in the process environment before starting Django.
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+if not SECRET_KEY.strip():
+    raise ValueError('DJANGO_SECRET_KEY must not be empty')
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-6qdv-3r0)%v-$e$uopdbrov&5n@&b@ndu=o)t!kfw^!(&-3a6s'
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
+DEBUG = os.getenv('DJANGO_DEBUG', '').strip().lower() in {'1', 'true', 'yes'}
+ALLOWED_HOSTS = [
+    host.strip() for host in
+    os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',')
+    if host.strip()
+]
 
 
 # Application definition
